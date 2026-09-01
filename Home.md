@@ -136,23 +136,14 @@ python scripts/chemagent_client.py import-formula f.json       # 登记/批量�
 
 ## 八、常见问题 FAQ
 
-**Q1：health 失败 / 连接被拒绝？**
-检查端口 8000 是否监听、`CHEMAGENT_API_BASE` 是否被覆盖；按技能自检流程处理，或手动启动 `python run.py api`。
+安装、排障与数据问题的完整速查见 [FAQ](FAQ)（含 12 问）。
 
-**Q2：为什么实际数据量和文档不一致？**
-技能文档写的内置样例是 18 配方 / 78 原料，实际系统因后续导入可能不同（验证时实测为 20 / 85）。以 `graph-stats` 实时结果为准。
+快速要点：
 
-**Q3：kb-search / kb-upload 报错？**
-后端语义知识库需要配置 embedding；未配置时检索空库返回空数组、入库会失败。本地知识卡片无需 embedding，可正常使用。
-
-**Q4：Windows 下中文乱码？**
-客户端已内置 UTF-8 输出，PowerShell 直接可用，无需额外设置。
-
-**Q5：如何登记新配方？**
-按配方模板（JSON / 4-Sheet Excel）准备文件，运行 `import-formula f.json`，重复编号自动跳过。
-
-**Q6：数据缺失怎么办？**
-系统内没有的数据会明确说明，由 AI 助理自行联网 / 向量数据库 / MCP 补充并标注来源，禁止编造。
+- **health 失败** → 检查端口 8000 与 `CHEMAGENT_API_BASE`，或启动 `python run.py api`
+- **kb-search 不可用** → 后端语义库需配置 embedding；本地知识卡片不受影响
+- **数据缺失** → 明确说明，由 AI 助理联网 / 向量库 / MCP 补充并标注来源，禁止编造
+- **配方登记** → 格式与模板见 [配方登记指南](Formula-Import)
 
 ## 相关链接
 

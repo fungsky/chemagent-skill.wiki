@@ -134,23 +134,14 @@ Red lines: never modify backend data, never start/stop services without user con
 
 ## 8. FAQ
 
-**Q1: health check fails / connection refused?**
-Check whether port 8000 is listening and whether `CHEMAGENT_API_BASE` is overridden; follow the skill's self-check flow, or start the backend manually with `python run.py api`.
+Full quick answers for install, troubleshooting, and data questions: see [FAQ](FAQ-EN) (12 questions).
 
-**Q2: Why does the actual data count differ from the docs?**
-The skill docs mention 18 bundled formulas / 78 materials as built-in samples; the actual system may differ after imports (verified 20 / 85). Always trust the live `graph-stats` result.
+Top points:
 
-**Q3: kb-search / kb-upload errors?**
-The backend semantic KB requires an embedding provider; without it, search returns empty and upload fails. Local knowledge cards need no embedding and always work.
-
-**Q4: Garbled Chinese on Windows?**
-The client outputs UTF-8 natively, works directly in PowerShell — no extra setup needed.
-
-**Q5: How to register a new formula?**
-Prepare the formula file in the required format (JSON / 4-sheet Excel) and run `import-formula f.json`; duplicate IDs are skipped automatically.
-
-**Q6: What if data is missing?**
-The skill explicitly says the data is not in the system, and the AI assistant may supplement from web / vector DB / MCP with cited sources — it never fabricates.
+- **health fails** → check port 8000 and `CHEMAGENT_API_BASE`, or start `python run.py api`
+- **kb-search unavailable** → backend semantic KB needs embedding; local knowledge cards are unaffected
+- **missing data** → stated explicitly; the AI assistant supplements from web / vector DB / MCP with cited sources — never fabricates
+- **formula registration** → format & templates in [Formula Import Guide](Formula-Import-EN)
 
 ## Related Links
 
